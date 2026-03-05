@@ -1,0 +1,52 @@
+{
+  "name": "better-qa",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "sourceRoot": "apps/better-qa/src",
+  "prefix": "app",
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:browser-esbuild",
+      "outputs": ["{options.outputPath}"],
+      "options": {
+        "outputPath": "dist/apps/better-qa",
+        "index": "apps/better-qa/src/index.html",
+        "main": "apps/better-qa/src/main.ts",
+        "polyfills": ["zone.js"],
+        "tsConfig": "apps/better-qa/tsconfig.app.json",
+        "assets": ["apps/better-qa/src/assets"],
+        "styles": ["apps/better-qa/src/styles.css"],
+        "scripts": []
+      },
+      "configurations": {
+        "production": {
+          "budgets": [
+            { "type": "initial", "maximumWarning": "500kb", "maximumError": "1mb" },
+            { "type": "anyComponentStyle", "maximumWarning": "2kb", "maximumError": "4kb" }
+          ],
+          "outputHashing": "all"
+        },
+        "development": {
+          "buildOptimizer": false,
+          "optimization": false,
+          "vendorChunk": true,
+          "extractLicenses": false,
+          "sourceMap": true
+        }
+      },
+      "defaultConfiguration": "production"
+    },
+    "serve": {
+      "executor": "@nx/angular:dev-server",
+      "options": {
+        "buildTarget": "better-qa:build:development"
+      },
+      "configurations": {
+        "production": { "buildTarget": "better-qa:build:production" },
+        "development": { "buildTarget": "better-qa:build:development" }
+      },
+      "defaultConfiguration": "development"
+    },
+  },
+  "tags": []
+}

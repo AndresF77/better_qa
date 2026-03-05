@@ -1,0 +1,22 @@
+{
+  "name": "users-lib",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "library",
+  "sourceRoot": "libs/users-lib/src",
+  "prefix": "better-qa",
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/libs/users-lib"],
+      "options": {
+        "project": "libs/users-lib/ng-package.json"
+      },
+      "configurations": {
+        "production": { "tsConfig": "libs/users-lib/tsconfig.lib.prod.json" },
+        "development": { "tsConfig": "libs/users-lib/tsconfig.lib.json" }
+      },
+      "defaultConfiguration": "production"
+    }
+  },
+  "tags": []
+}
